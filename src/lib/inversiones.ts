@@ -23,6 +23,8 @@ export interface ResumenContrato {
   /** Liquidado: lo que volvió menos lo aportado (puede ser negativo). En curso: solo la utilidad ya recibida. */
   resultado: number
   avance_pct: number
+  /** Etapa de un remate judicial; `null` o ausente en los demás proyectos. */
+  etapa_texto?: string | null
 }
 
 export interface ResumenInversiones {

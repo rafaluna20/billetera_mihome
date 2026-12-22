@@ -30,13 +30,15 @@ function ContratoCard({ c, moneda }: { c: ResumenContrato; moneda: string }) {
       <div className="grid grid-cols-3 gap-3">
         {c.en_curso ? <Dato etiqueta="Capital" valor={formatearDinero(c.capital, moneda)} /> : <Dato etiqueta="Aportado" valor={formatearDinero(c.aportado, moneda)} />}
         <Dato etiqueta="Utilidad recibida" valor={conSigno(c.utilidad_recibida, moneda)} clase={COLOR[tonoDe(c.utilidad_recibida)]} />
-        {c.en_curso ? (
+        {c.en_curso && c.etapa_texto ? (
+          <Dato etiqueta="Etapa del remate" valor={c.etapa_texto} />
+        ) : c.en_curso ? (
           <Dato etiqueta="Avance de obra" valor={`${Math.round(acotar(c.avance_pct))}%`} />
         ) : (
           <Dato etiqueta="Resultado" valor={conSigno(c.resultado, moneda)} clase={COLOR[tonoDe(c.resultado)]} />
         )}
       </div>
-      {c.en_curso && c.estado !== "captando" && (
+      {c.en_curso && !c.etapa_texto && c.estado !== "captando" && (
         <div role="progressbar" aria-label={`Avance de obra de ${c.nombre}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(acotar(c.avance_pct))} className="mt-3 h-1.5 overflow-hidden rounded-full bg-gray-100">
           <div className="h-full rounded-full bg-[#681984]" style={{ width: `${acotar(c.avance_pct)}%` }} />
         </div>
