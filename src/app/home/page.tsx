@@ -145,6 +145,12 @@ export default async function HomeScreen() {
           </div>
         </div>
 
+        <div className="relative z-10 px-5 mt-3">
+          <Link href="/retirar" className="block rounded-2xl border border-white/25 py-2 text-center text-[12px] font-medium text-white/80">
+            Retirar a mi banco
+          </Link>
+        </div>
+
         {/* Transactions Sheet */}
         <div className="relative z-20 flex-1 bg-white rounded-t-[2rem] mt-4 flex flex-col overflow-hidden shadow-[0_-12px_40px_rgba(0,0,0,0.15)]">
           <div className="flex justify-center pt-3 pb-1">
